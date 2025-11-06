@@ -42,11 +42,11 @@ public abstract class ArgumentHolder<T extends CommandSender> {
     }
 
     public void execute(CommandData<T> commandData) {
-        CommandUtils.executeIfNotNull(this.executor, commandData);
         if (commandData.getRemainingArguments().isEmpty()) {
             CommandUtils.executeIfNotNull(this.onNoArg, commandData);
             return;
         }
+        CommandUtils.executeIfNotNull(this.executor, commandData);
         this.subArguments.execute(commandData);
     }
 
