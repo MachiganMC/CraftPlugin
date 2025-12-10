@@ -42,12 +42,15 @@ public abstract class ArgumentHolder<T extends CommandSender> {
     }
 
     public void execute(CommandData<T> commandData) {
-        if (commandData.getRemainingArguments().isEmpty()) {
+        boolean noLeftArgument = commandData.getRemainingArguments().isEmpty();
+        if (noLeftArgument && this.onNoArg != null) {
             CommandUtils.executeIfNotNull(this.onNoArg, commandData);
             return;
         }
         CommandUtils.executeIfNotNull(this.executor, commandData);
-        this.subArguments.execute(commandData);
+        if (!noLeftArgument) {
+            this.subArguments.execute(commandData);
+        }
     }
 
     public abstract T convertToSender(CommandSender sender);
