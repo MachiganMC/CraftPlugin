@@ -28,7 +28,7 @@ public abstract class NamedArgument<T extends CommandSender> extends ArgumentHol
             @NotNull SubArgumentHolder<T> subArguments,
             @Nullable Consumer<CommandData<T>> onNoArg,
             @NotNull ArgumentTabCompleterType tabCompleterType,
-            @Nullable Function<Player, List<Object>> customTabCompleterGetter
+            @Nullable Function<Player, List<?>> customTabCompleterGetter
     ) {
         super(executor, subArguments, onNoArg, tabCompleterType, customTabCompleterGetter);
         name = name.toLowerCase().strip();
@@ -37,7 +37,7 @@ public abstract class NamedArgument<T extends CommandSender> extends ArgumentHol
     }
 
     @Override
-    public NamedArgument<T> setCustomTabCompleterGetter(@NotNull Function<Player, List<Object>> tabCompleterGetter) {
+    public NamedArgument<T> setCustomTabCompleterGetter(@NotNull Function<Player, List<?>> tabCompleterGetter) {
         super.setCustomTabCompleterGetter(tabCompleterGetter);
         return this;
     }

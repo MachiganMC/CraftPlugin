@@ -20,7 +20,7 @@ public class AnonymousUniversalSenderArgument extends ArgumentHolder<CommandSend
             @NotNull SubArgumentHolder<CommandSender> subArguments,
             @Nullable Consumer<CommandData<CommandSender>> onNoArg,
             @NotNull ArgumentTabCompleterType tabCompleterType,
-            @Nullable Function<Player, List<Object>> customTabCompleterGetter
+            @Nullable Function<Player, List<?>> customTabCompleterGetter
     ) {
         super(executor, subArguments, onNoArg, tabCompleterType, customTabCompleterGetter);
     }

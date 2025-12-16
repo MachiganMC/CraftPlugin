@@ -28,7 +28,7 @@ public class NamedPlayerArgument extends NamedArgument<Player> {
             @NotNull SubArgumentHolder<Player> subArguments,
             @Nullable Consumer<CommandData<Player>> onNoArg,
             @NotNull ArgumentTabCompleterType tabCompleterType,
-            @Nullable Function<Player, List<Object>> customTabCompleterGetter
+            @Nullable Function<Player, List<?>> customTabCompleterGetter
     ) {
         super(name, executor, subArguments, onNoArg, tabCompleterType, customTabCompleterGetter);
     }

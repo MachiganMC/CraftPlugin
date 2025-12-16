@@ -25,14 +25,14 @@ public abstract class ArgumentHolder<T extends CommandSender> {
     protected Consumer<CommandData<T>> onNoArg;
     protected final SubArgumentHolder<T> subArguments;
     protected ArgumentTabCompleterType tabCompleterType;
-    protected Function<Player, List<Object>> customTabCompleterGetter;
+    protected Function<Player, List<?>> customTabCompleterGetter;
 
     protected ArgumentHolder(
             @Nullable PermissionExecutor<T> executor,
             @NotNull SubArgumentHolder<T> subArguments,
             @Nullable Consumer<CommandData<T>> onNoArg,
             @NotNull ArgumentTabCompleterType tabCompleterType,
-            @Nullable Function<Player, List<Object>> customTabCompleterGetter
+            @Nullable Function<Player, List<?>> customTabCompleterGetter
     ) {
         this.executor = executor;
         this.onNoArg = onNoArg;
@@ -55,7 +55,7 @@ public abstract class ArgumentHolder<T extends CommandSender> {
 
     public abstract T convertToSender(CommandSender sender);
 
-    public ArgumentHolder<T> setCustomTabCompleterGetter(@NotNull Function<Player, List<Object>> tabCompleterGetter) {
+    public ArgumentHolder<T> setCustomTabCompleterGetter(@NotNull Function<Player, List<?>> tabCompleterGetter) {
         Objects.requireNonNull(tabCompleterGetter);
         this.customTabCompleterGetter = tabCompleterGetter;
         this.tabCompleterType = ArgumentTabCompleterType.CUSTOM_LIST;
