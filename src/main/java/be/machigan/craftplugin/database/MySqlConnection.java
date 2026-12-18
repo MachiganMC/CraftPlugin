@@ -14,6 +14,9 @@ public class MySqlConnection extends DatabaseConnection {
     protected final String user;
     protected final String password;
     protected final boolean useSsl;
+    protected boolean autoReconnect = true;
+    protected int maxReconnects = 50;
+    protected int initialTimeout = 1;
 
     public MySqlConnection(String host, Integer port, String database, String user, String password, boolean useSsl) {
         super("com.mysql.cj.jdbc.Driver");
@@ -32,8 +35,17 @@ public class MySqlConnection extends DatabaseConnection {
         properties.setProperty("password", this.password);
         properties.setProperty("useSSL", String.valueOf(this.useSsl));
         return DriverManager.getConnection(
-                    "jdbc:mysql://" + this.host + ":" + this.port + "/" + this.database,
+                    this.generateUrl(),
                     properties
             );
+    }
+
+    protected @NotNull String generateUrl() {
+        return "jdbc:mysql://" + this.host +
+                ":" + this.port +
+                "/" + this.database +
+                "?autoReconnect=" + this.autoReconnect +
+                "&cmaxReconnets=" + this.maxReconnects +
+                "&initialTimeout=" + this.initialTimeout;
     }
 }
